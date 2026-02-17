@@ -56,22 +56,30 @@ document.addEventListener('DOMContentLoaded', function() {
     const sections = document.querySelectorAll('section[id]');
 
     function updateActiveNav() {
-        var scrollY = window.scrollY + 100;
+        var scrollY = window.scrollY + 150;
+        var currentSection = '';
 
         sections.forEach(function(section) {
-            var sectionTop = section.offsetTop;
+            var sectionTop = section.offsetTop - 100;
             var sectionHeight = section.offsetHeight;
-            var sectionId = section.getAttribute('id');
-
             if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-                navLinks.forEach(function(link) {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === '#' + sectionId) {
-                        link.classList.add('active');
-                    }
-                });
+                currentSection = section.getAttribute('id');
             }
         });
+
+        // If at bottom of page, activate last section
+        if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
+            currentSection = 'contact';
+        }
+
+        if (currentSection) {
+            navLinks.forEach(function(link) {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        }
     }
 
     window.addEventListener('scroll', updateActiveNav);
