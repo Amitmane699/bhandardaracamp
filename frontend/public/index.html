@@ -1,181 +1,413 @@
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#000000" />
-        <meta name="description" content="A product of emergent.sh" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet" />
-        <!--
-        manifest.json provides metadata used when your web app is installed on a
-        user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-        -->
-        <!--
-        Notice the use of %PUBLIC_URL% in the tags above.
-        It will be replaced with the URL of the `public` folder during the build.
-        Only files inside the `public` folder can be referenced from the HTML.
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="भंडारदरा टूर्स टुरिझम - कॅम्पिंग टेन्ट आणि रूम स्टे. निसर्गरम्य भंडारदऱ्यात आरामदायी मुक्काम. Bhandardara Tours Tourism - Camping Tent & Room Stay in the heart of nature.">
+    <meta name="keywords" content="Bhandardara, camping, tent, room stay, tourism, Maharashtra, nature, bhandardara tours, कॅम्पिंग, टेन्ट, रूम स्टे, भंडारदरा">
+    <meta name="author" content="Bhandardara Tours Tourism">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="भंडारदरा टूर्स टुरिझम - Camping Tent & Room Stay">
+    <meta property="og:description" content="भंडारदऱ्याच्या निसर्गात आरामदायी मुक्काम. Book your camping tent or room stay now!">
+    <meta property="og:type" content="website">
+    <title>भंडारदरा टूर्स टुरिझम | Bhandardara Tours - Camping Tent & Room Stay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="%PUBLIC_URL%/css/style.css">
+</head>
+<body>
 
-        Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-        work correctly both with client-side routing and a non-root public URL.
-        Learn how to configure a non-root public URL by running `npm run build`.
-        -->
-        <title>Emergent | Fullstack App</title>
-        <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
-        <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
-        <!--
-        These two scripts have been added for the Visual Edits, please do not edit or remove them
-        -->
-        <script>
-            // Only load visual edit scripts when inside an iframe
-            if (window.self !== window.top) {
-                // Load debug monitor script
-                var debugMonitorScript = document.createElement('script');
-                debugMonitorScript.src = 'https://assets.emergent.sh/scripts/debug-monitor.js';
-                document.head.appendChild(debugMonitorScript);
+    <!-- Sticky Navbar -->
+    <nav class="navbar" id="navbar" data-testid="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo" data-testid="nav-logo">
+                <i class="fa-solid fa-mountain-sun"></i>
+                <span>भंडारदरा टूर्स</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" data-testid="nav-toggle" aria-label="Toggle Menu">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu" id="navMenu" data-testid="nav-menu">
+                <li><a href="#home" class="nav-link active" data-testid="nav-link-home">होम</a></li>
+                <li><a href="#about" class="nav-link" data-testid="nav-link-about">आमच्याबद्दल</a></li>
+                <li><a href="#services" class="nav-link" data-testid="nav-link-services">सेवा</a></li>
+                <li><a href="#gallery" class="nav-link" data-testid="nav-link-gallery">गॅलरी</a></li>
+                <li><a href="#booking" class="nav-link" data-testid="nav-link-booking">बुकिंग</a></li>
+                <li><a href="#contact" class="nav-link" data-testid="nav-link-contact">संपर्क</a></li>
+            </ul>
+        </div>
+    </nav>
 
-                // Configure Tailwind
-                window.tailwind = window.tailwind || {};
-                tailwind.config = {
-                    corePlugins: { preflight: false },
-                };
+    <!-- Hero Section -->
+    <section class="hero" id="home" data-testid="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title" data-testid="hero-title">भंडारदऱ्याच्या निसर्गात<br>आरामदायी मुक्काम</h1>
+            <p class="hero-subtitle" data-testid="hero-subtitle">Comfortable Stay in the Lap of Nature</p>
+            <div class="hero-buttons">
+                <a href="#booking" class="btn btn-primary" data-testid="hero-book-now-btn">
+                    <i class="fa-solid fa-calendar-check"></i> Book Now
+                </a>
+                <a href="tel:+919657744165" class="btn btn-secondary" data-testid="hero-call-now-btn">
+                    <i class="fa-solid fa-phone"></i> Call Now
+                </a>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </section>
 
-                // Load Tailwind CDN
-                var tailwindScript = document.createElement('script');
-                tailwindScript.src = 'https://cdn.tailwindcss.com';
-                document.head.appendChild(tailwindScript);
-            }
-        </script>
-    </head>
-    <body>
-        <noscript>You need to enable JavaScript to run this app.</noscript>
-        <div id="root"></div>
-        <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+    <!-- About Section -->
+    <section class="about" id="about" data-testid="about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-testid="about-title">आमच्याबद्दल</h2>
+                <p class="section-subtitle">About Us</p>
+                <div class="title-underline"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-images" data-testid="about-images">
+                    <div class="about-img-wrapper">
+                        <img src="%PUBLIC_URL%/images/img-23.jpeg" alt="भंडारदरा रूम स्टे" loading="lazy">
+                    </div>
+                    <div class="about-img-wrapper">
+                        <img src="%PUBLIC_URL%/images/img-31.jpeg" alt="भंडारदरा कॅम्पिंग" loading="lazy">
+                    </div>
+                </div>
+                <div class="about-text" data-testid="about-text">
+                    <h3>भंडारदरा टूर्स टुरिझम मध्ये आपले स्वागत!</h3>
+                    <p class="about-en">Welcome to Bhandardara Tours Tourism</p>
+                    <p>भंडारदरा हे महाराष्ट्रातील अहमदनगर जिल्ह्यातील एक निसर्गरम्य पर्यटन स्थळ आहे. सह्याद्रीच्या कुशीत वसलेले हे ठिकाण आपल्या शांत वातावरण, विलोभनीय निसर्गसौंदर्य आणि थंड हवेसाठी प्रसिद्ध आहे.</p>
+                    <p>आम्ही आरामदायी कॅम्पिंग टेन्ट आणि रूम स्टे सुविधा देतो. जेवणाची सोय उपलब्ध. कुटुंब, मित्रमंडळी किंवा कॉर्पोरेट ग्रुपसाठी उत्तम ठिकाण.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fa-solid fa-campground"></i>
+                            <span>कॅम्पिंग टेन्ट</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fa-solid fa-bed"></i>
+                            <span>आरामदायी रूम</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fa-solid fa-utensils"></i>
+                            <span>जेवण सुविधा</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+    <!-- Services Section -->
+    <section class="services" id="services" data-testid="services-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-testid="services-title">आमच्या सेवा</h2>
+                <p class="section-subtitle">Our Services</p>
+                <div class="title-underline"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-testid="service-card-camping">
+                    <div class="service-img-wrapper">
+                        <img src="%PUBLIC_URL%/images/img-02.jpeg" alt="कॅम्पिंग टेन्ट" loading="lazy">
+                    </div>
+                    <div class="service-info">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-campground"></i>
+                        </div>
+                        <h3>कॅम्पिंग टेन्ट</h3>
+                        <p class="service-en">Camping Tent</p>
+                        <p>निसर्गाच्या सान्निध्यात कॅम्पिंगचा अनोखा अनुभव घ्या. आरामदायी टेन्ट, सुरक्षित वातावरण आणि तारांकित आकाशाखाली रात्र.</p>
+                    </div>
+                </div>
+                <div class="service-card" data-testid="service-card-room">
+                    <div class="service-img-wrapper">
+                        <img src="%PUBLIC_URL%/images/img-25.jpeg" alt="रूम स्टे" loading="lazy">
+                    </div>
+                    <div class="service-info">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-house"></i>
+                        </div>
+                        <h3>रूम स्टे</h3>
+                        <p class="service-en">Room Stay</p>
+                        <p>स्वच्छ, आरामदायी रूम्स सर्व सुविधांसह. कुटुंबासह किंवा मित्रमंडळींसह येण्यासाठी उत्तम पर्याय.</p>
+                    </div>
+                </div>
+                <div class="service-card" data-testid="service-card-food">
+                    <div class="service-img-wrapper">
+                        <img src="%PUBLIC_URL%/images/img-24.jpeg" alt="जेवण सुविधा" loading="lazy">
+                    </div>
+                    <div class="service-info">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <h3>जेवण सुविधा</h3>
+                        <p class="service-en">Food Included</p>
+                        <p>घरगुती चवीचे शुद्ध शाकाहारी व मांसाहारी जेवण. नाश्ता, दुपारचे जेवण आणि रात्रीचे जेवण उपलब्ध.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-        <a
-            id="emergent-badge"
-            target="_blank"
-            href="https://app.emergent.sh/?utm_source=emergent-badge"
-            style="
-                display: inline-flex !important;
-                box-sizing: border-box;
-                width: 178px;
-                height: 40px;
-                padding: 8px 12px 8px 12px;
-                align-items: center !important;
-                gap: 8px;
-                border-radius: 50px !important;
-                background: #000 !important;
-                position: fixed !important;
-                bottom: 16px;
-                right: 16px;
-                text-decoration: none;
-                font-family: -apple-system, BlinkMacSystemFont,
-                    &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu, Cantarell,
-                    &quot;Open Sans&quot;, &quot;Helvetica Neue&quot;,
-                    sans-serif !important;
-                font-size: 12px !important;
-                z-index: 9999 !important;
-            "
-        >
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M15.5702 8.13142C15.7729 8.0412 16.0007 8.18878 15.9892 8.4103C15.8374 11.3192 14.0965 14.0405 11.2531 15.3065C8.40964 16.5725 5.2224 16.0453 2.95912 14.2117C2.78676 14.072 2.82955 13.804 3.03219 13.7137L4.95677 12.8568C5.04866 12.8159 5.15446 12.823 5.24204 12.8725C6.73377 13.7153 8.59176 13.8649 10.2772 13.1145C11.9626 12.3641 13.0947 10.8833 13.4665 9.21075C13.4883 9.11256 13.5539 9.02918 13.6457 8.98827L15.5702 8.13142Z" fill="white"/>
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.3066 4.74698L15.5067 5.19653C15.5759 5.35178 15.5061 5.53366 15.3508 5.60278L1.29992 11.8586C1.14467 11.9278 0.962794 11.8579 0.893675 11.7027L0.701732 11.2716L0.693457 11.2531C-1.10317 7.21778 0.711626 2.49007 4.74692 0.693443C8.78221 -1.10318 13.51 0.711693 15.3066 4.74698ZM2.82356 8.55367C2.63552 8.63739 2.41991 8.51617 2.40853 8.31065C2.28373 6.05724 3.53858 3.85787 5.72286 2.88536C7.90715 1.91286 10.3813 2.45199 11.9724 4.05256C12.1175 4.19854 12.0633 4.43988 11.8753 4.5236L2.82356 8.55367Z" fill="white"/>
-            </svg>
-            <p
-                style="
-                    color: #FFF !important;
-                    font-family: 'Inter', sans-serif !important;
-                    font-size: 13px !important;
-                    font-style: normal !important;
-                    font-weight: 600 !important;
-                    line-height: 20px !important;
-                    margin: 0 !important;
-                    white-space: nowrap !important;
-                "
-            >
-                Made with Emergent
-            </p>
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery" data-testid="gallery-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-testid="gallery-title">गॅलरी</h2>
+                <p class="section-subtitle">Gallery</p>
+                <div class="title-underline"></div>
+            </div>
+            <div class="gallery-grid" data-testid="gallery-grid">
+                <div class="gallery-item" data-testid="gallery-item-1"><img src="%PUBLIC_URL%/images/img-01.jpeg" alt="भंडारदरा फोटो 1" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-2"><img src="%PUBLIC_URL%/images/img-03.jpeg" alt="भंडारदरा फोटो 2" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-3"><img src="%PUBLIC_URL%/images/img-04.jpeg" alt="भंडारदरा फोटो 3" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-4"><img src="%PUBLIC_URL%/images/img-05.jpeg" alt="भंडारदरा फोटो 4" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-5"><img src="%PUBLIC_URL%/images/img-06.jpeg" alt="भंडारदरा फोटो 5" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-6"><img src="%PUBLIC_URL%/images/img-07.jpeg" alt="भंडारदरा फोटो 6" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-7"><img src="%PUBLIC_URL%/images/img-08.jpeg" alt="भंडारदरा फोटो 7" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-8"><img src="%PUBLIC_URL%/images/img-09.jpeg" alt="भंडारदरा फोटो 8" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-9"><img src="%PUBLIC_URL%/images/img-10.jpeg" alt="भंडारदरा फोटो 9" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-10"><img src="%PUBLIC_URL%/images/img-11.jpeg" alt="भंडारदरा फोटो 10" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-11"><img src="%PUBLIC_URL%/images/img-12.jpeg" alt="भंडारदरा फोटो 11" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-12"><img src="%PUBLIC_URL%/images/img-13.jpeg" alt="भंडारदरा फोटो 12" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-13"><img src="%PUBLIC_URL%/images/img-14.jpeg" alt="भंडारदरा फोटो 13" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-14"><img src="%PUBLIC_URL%/images/img-15.jpeg" alt="भंडारदरा फोटो 14" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-15"><img src="%PUBLIC_URL%/images/img-16.jpeg" alt="भंडारदरा फोटो 15" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-16"><img src="%PUBLIC_URL%/images/img-17.jpeg" alt="भंडारदरा फोटो 16" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-17"><img src="%PUBLIC_URL%/images/img-18.jpeg" alt="भंडारदरा फोटो 17" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-18"><img src="%PUBLIC_URL%/images/img-19.jpeg" alt="भंडारदरा फोटो 18" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-19"><img src="%PUBLIC_URL%/images/img-20.jpeg" alt="भंडारदरा फोटो 19" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-20"><img src="%PUBLIC_URL%/images/img-21.jpeg" alt="भंडारदरा फोटो 20" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-21"><img src="%PUBLIC_URL%/images/img-22.jpeg" alt="भंडारदरा फोटो 21" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-22"><img src="%PUBLIC_URL%/images/img-26.jpeg" alt="भंडारदरा फोटो 22" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-23"><img src="%PUBLIC_URL%/images/img-27.jpeg" alt="भंडारदरा फोटो 23" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-24"><img src="%PUBLIC_URL%/images/img-28.jpeg" alt="भंडारदरा फोटो 24" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-25"><img src="%PUBLIC_URL%/images/img-29.jpeg" alt="भंडारदरा फोटो 25" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-26"><img src="%PUBLIC_URL%/images/img-30.jpeg" alt="भंडारदरा फोटो 26" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-27"><img src="%PUBLIC_URL%/images/img-32.jpeg" alt="भंडारदरा फोटो 27" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-28"><img src="%PUBLIC_URL%/images/img-33.jpeg" alt="भंडारदरा फोटो 28" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-29"><img src="%PUBLIC_URL%/images/img-34.jpeg" alt="भंडारदरा फोटो 29" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-30"><img src="%PUBLIC_URL%/images/img-35.jpeg" alt="भंडारदरा फोटो 30" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-31"><img src="%PUBLIC_URL%/images/img-36.jpeg" alt="भंडारदरा फोटो 31" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-32"><img src="%PUBLIC_URL%/images/img-37.jpeg" alt="भंडारदरा फोटो 32" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-33"><img src="%PUBLIC_URL%/images/img-38.jpeg" alt="भंडारदरा फोटो 33" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-34"><img src="%PUBLIC_URL%/images/img-39.jpeg" alt="भंडारदरा फोटो 34" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-35"><img src="%PUBLIC_URL%/images/img-40.jpeg" alt="भंडारदरा फोटो 35" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-36"><img src="%PUBLIC_URL%/images/img-41.jpeg" alt="भंडारदरा फोटो 36" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-37"><img src="%PUBLIC_URL%/images/img-42.jpeg" alt="भंडारदरा फोटो 37" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-38"><img src="%PUBLIC_URL%/images/img-43.jpeg" alt="भंडारदरा फोटो 38" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-39"><img src="%PUBLIC_URL%/images/img-44.jpeg" alt="भंडारदरा फोटो 39" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-40"><img src="%PUBLIC_URL%/images/img-45.jpeg" alt="भंडारदरा फोटो 40" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-41"><img src="%PUBLIC_URL%/images/img-46.jpeg" alt="भंडारदरा फोटो 41" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-42"><img src="%PUBLIC_URL%/images/img-47.jpeg" alt="भंडारदरा फोटो 42" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-43"><img src="%PUBLIC_URL%/images/img-48.jpeg" alt="भंडारदरा फोटो 43" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-44"><img src="%PUBLIC_URL%/images/img-49.jpeg" alt="भंडारदरा फोटो 44" loading="lazy"></div>
+                <div class="gallery-item" data-testid="gallery-item-45"><img src="%PUBLIC_URL%/images/img-50.jpeg" alt="भंडारदरा फोटो 45" loading="lazy"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" data-testid="lightbox">
+        <button class="lightbox-close" id="lightboxClose" data-testid="lightbox-close" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" data-testid="lightbox-prev" aria-label="Previous">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" data-testid="lightbox-next" aria-label="Next">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="Gallery Image" data-testid="lightbox-img">
+    </div>
+
+    <!-- Booking Section -->
+    <section class="booking" id="booking" data-testid="booking-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-testid="booking-title">बुकिंग करा</h2>
+                <p class="section-subtitle">Book Your Stay</p>
+                <div class="title-underline"></div>
+            </div>
+            <div class="booking-wrapper">
+                <div class="booking-info">
+                    <h3>आजच बुकिंग करा!</h3>
+                    <p class="booking-en">Reserve your spot in paradise</p>
+                    <p>भंडारदऱ्याच्या मनमोहक निसर्गात विश्रांती घ्या. कॅम्पिंग टेन्ट किंवा रूम स्टे - तुमच्या आवडीनुसार निवडा.</p>
+                    <div class="booking-highlights">
+                        <div class="booking-highlight">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>तात्काळ बुकिंग पुष्टीकरण</span>
+                        </div>
+                        <div class="booking-highlight">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>सोपी रद्द करण्याची प्रक्रिया</span>
+                        </div>
+                        <div class="booking-highlight">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>जेवण समाविष्ट</span>
+                        </div>
+                        <div class="booking-highlight">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>सुरक्षित पेमेंट</span>
+                        </div>
+                    </div>
+                </div>
+                <form class="booking-form" id="bookingForm" data-testid="booking-form">
+                    <div class="form-group">
+                        <label for="name"><i class="fa-solid fa-user"></i> नाव / Name</label>
+                        <input type="text" id="name" name="name" placeholder="तुमचे पूर्ण नाव" required data-testid="booking-name-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile"><i class="fa-solid fa-phone"></i> मोबाईल / Mobile</label>
+                        <input type="tel" id="mobile" name="mobile" placeholder="तुमचा मोबाईल नंबर" pattern="[0-9]{10}" required data-testid="booking-mobile-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="date"><i class="fa-solid fa-calendar"></i> तारीख / Date</label>
+                        <input type="date" id="date" name="date" required data-testid="booking-date-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="guests"><i class="fa-solid fa-users"></i> पाहुणे / Guests</label>
+                        <select id="guests" name="guests" required data-testid="booking-guests-select">
+                            <option value="">संख्या निवडा</option>
+                            <option value="1-2">1-2 व्यक्ती</option>
+                            <option value="3-5">3-5 व्यक्ती</option>
+                            <option value="6-10">6-10 व्यक्ती</option>
+                            <option value="10+">10+ व्यक्ती</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-group-full">
+                        <label for="message"><i class="fa-solid fa-message"></i> संदेश / Message</label>
+                        <textarea id="message" name="message" rows="4" placeholder="तुमचा संदेश लिहा..." data-testid="booking-message-textarea"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-submit" data-testid="booking-submit-btn">
+                        <i class="fa-solid fa-paper-plane"></i> बुकिंग सबमिट करा
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact" data-testid="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-testid="contact-title">संपर्क करा</h2>
+                <p class="section-subtitle">Contact Us</p>
+                <div class="title-underline"></div>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-cards">
+                    <div class="contact-card" data-testid="contact-card-phone1">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <h3>फोन नंबर 1</h3>
+                        <a href="tel:+919657744165">9657744165</a>
+                        <a href="https://wa.me/919657744165" class="whatsapp-link" target="_blank">
+                            <i class="fa-brands fa-whatsapp"></i> WhatsApp करा
+                        </a>
+                    </div>
+                    <div class="contact-card" data-testid="contact-card-phone2">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <h3>फोन नंबर 2</h3>
+                        <a href="tel:+919172040030">9172040030</a>
+                        <a href="https://wa.me/919172040030" class="whatsapp-link" target="_blank">
+                            <i class="fa-brands fa-whatsapp"></i> WhatsApp करा
+                        </a>
+                    </div>
+                    <div class="contact-card" data-testid="contact-card-location">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <h3>ठिकाण</h3>
+                        <p>भंडारदरा, अहमदनगर जिल्हा,<br>महाराष्ट्र, भारत</p>
+                    </div>
+                </div>
+                <div class="contact-map" data-testid="contact-map">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30124.84686784799!2d73.73!3d19.52!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bdcee80b5fae0ab%3A0x5e3b74e6e6e4e9c5!2sBhandardara%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1708000000000!5m2!1sen!2sin"
+                        width="100%" 
+                        height="400" 
+                        style="border:0; border-radius: 16px;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Bhandardara Location Map">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" data-testid="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3><i class="fa-solid fa-mountain-sun"></i> भंडारदरा टूर्स टुरिझम</h3>
+                    <p>Bhandardara Tours Tourism</p>
+                    <p>निसर्गाच्या सान्निध्यात आरामदायी मुक्काम</p>
+                </div>
+                <div class="footer-links">
+                    <h4>लिंक्स</h4>
+                    <a href="#home">होम</a>
+                    <a href="#about">आमच्याबद्दल</a>
+                    <a href="#services">सेवा</a>
+                    <a href="#gallery">गॅलरी</a>
+                    <a href="#booking">बुकिंग</a>
+                    <a href="#contact">संपर्क</a>
+                </div>
+                <div class="footer-contact">
+                    <h4>संपर्क</h4>
+                    <p><i class="fa-solid fa-phone"></i> 9657744165</p>
+                    <p><i class="fa-solid fa-phone"></i> 9172040030</p>
+                    <p><i class="fa-solid fa-location-dot"></i> भंडारदरा, महाराष्ट्र</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 भंडारदरा टूर्स टुरिझम. सर्व हक्क राखीव.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <div class="floating-buttons" data-testid="floating-buttons">
+        <a href="https://wa.me/919657744165?text=नमस्कार! मला भंडारदरा कॅम्पिंग/रूम बुकिंगबद्दल माहिती हवी आहे." 
+           class="float-btn whatsapp-float" 
+           target="_blank" 
+           data-testid="whatsapp-float-btn"
+           aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
         </a>
-        <script>
-            !(function (t, e) {
-                var o, n, p, r;
-                e.__SV ||
-                    ((window.posthog = e),
-                    (e._i = []),
-                    (e.init = function (i, s, a) {
-                        function g(t, e) {
-                            var o = e.split(".");
-                            2 == o.length && ((t = t[o[0]]), (e = o[1])),
-                                (t[e] = function () {
-                                    t.push(
-                                        [e].concat(
-                                            Array.prototype.slice.call(
-                                                arguments,
-                                                0,
-                                            ),
-                                        ),
-                                    );
-                                });
-                        }
-                        ((p = t.createElement("script")).type =
-                            "text/javascript"),
-                            (p.crossOrigin = "anonymous"),
-                            (p.async = !0),
-                            (p.src =
-                                s.api_host.replace(
-                                    ".i.posthog.com",
-                                    "-assets.i.posthog.com",
-                                ) + "/static/array.js"),
-                            (r =
-                                t.getElementsByTagName(
-                                    "script",
-                                )[0]).parentNode.insertBefore(p, r);
-                        var u = e;
-                        for (
-                            void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
-                                u.people = u.people || [],
-                                u.toString = function (t) {
-                                    var e = "posthog";
-                                    return (
-                                        "posthog" !== a && (e += "." + a),
-                                        t || (e += " (stub)"),
-                                        e
-                                    );
-                                },
-                                u.people.toString = function () {
-                                    return u.toString(1) + ".people (stub)";
-                                },
-                                o =
-                                    "init me ws ys ps bs capture je Di ks register register_once register_for_session unregister unregister_for_session Ps getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Es $s createPersonProfile Is opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Ss debug xs getPageViewId captureTraceFeedback captureTraceMetric".split(
-                                        " ",
-                                    ),
-                                n = 0;
-                            n < o.length;
-                            n++
-                        )
-                            g(u, o[n]);
-                        e._i.push([i, s, a]);
-                    }),
-                    (e.__SV = 1));
-            })(document, window.posthog || []);
-            posthog.init("phc_xAvL2Iq4tFmANRE7kzbKwaSqp1HJjN7x48s3vr0CMjs", {
-                api_host: "https://us.i.posthog.com",
-                person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well,
-                session_recording: {
-                    recordCrossOriginIframes: true,
-                    capturePerformance: false,
-                },
-            });
-        </script>
-    </body>
+        <a href="tel:+919657744165" 
+           class="float-btn call-float" 
+           data-testid="call-float-btn"
+           aria-label="Call Now">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+    </div>
+
+    <!-- Booking Success Modal -->
+    <div class="modal" id="successModal" data-testid="success-modal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3>धन्यवाद!</h3>
+            <p>तुमचे बुकिंग यशस्वीरित्या सबमिट झाले आहे.</p>
+            <p class="modal-en">Thank you! We will contact you shortly.</p>
+            <button class="btn btn-primary" id="modalClose" data-testid="modal-close-btn">ठीक आहे</button>
+        </div>
+    </div>
+
+    <div id="root" style="display:none;"></div>
+    <script src="%PUBLIC_URL%/js/script.js"></script>
+</body>
 </html>
