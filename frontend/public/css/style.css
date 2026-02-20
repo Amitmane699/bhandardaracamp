@@ -318,6 +318,34 @@ a {
 }
 
 /* ==========================================
+   PROMO BANNER SECTION
+   ========================================== */
+
+.promo-banner {
+    padding: 60px 0;
+    background: var(--bg-white);
+}
+
+.promo-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    transition: transform var(--transition);
+}
+
+.promo-wrapper:hover {
+    transform: translateY(-4px);
+}
+
+.promo-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ==========================================
    ABOUT SECTION
    ========================================== */
 
